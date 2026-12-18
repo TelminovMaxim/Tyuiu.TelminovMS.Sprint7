@@ -4,7 +4,7 @@ namespace Tyuiu.TelminovMS.Sprint7.Project.V10.Lib
 {
     public class DataService
     {
-        // Чтение CSV в двумерный массив строк
+        
         public string[,] LoadFromFileData(string path)
         {
             string[] lines = File.ReadAllLines(path, Encoding.UTF8);
@@ -25,7 +25,7 @@ namespace Tyuiu.TelminovMS.Sprint7.Project.V10.Lib
             return data;
         }
 
-        // Сохранение двумерного массива в CSV
+        
         public void SaveToFileData(string path, string[,] data)
         {
             int rows = data.GetLength(0);
@@ -42,11 +42,11 @@ namespace Tyuiu.TelminovMS.Sprint7.Project.V10.Lib
                 }
                 lines[i] = line;
             }
-            // UTF8 с BOM, чтобы Excel не ломал русские буквы
+            
             File.WriteAllLines(path, lines, new UTF8Encoding(true));
         }
 
-        // Статистика по 8-му столбцу (Стоимость)
+        
         public int GetCount(string[,] data)
         {
             return data.GetLength(0);
